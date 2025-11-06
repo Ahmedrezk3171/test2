@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>مقياس الشخصية الحدية — اختبار</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#000000;
+      --muted:#4b5563;
+      --accent:#06b6d4;
+      --gold:#f59e0b;
+      --red:#ef4444;
+      --green:#22c55e;
+      --yellow:#eab308;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text)}
+    .container{max-width:1000px;margin:36px auto;padding:24px}
+    .card{background:var(--bg);border-radius:14px;box-shadow:0 8px 30px rgba(2,6,23,0.15);overflow:hidden;color:var(--text)}
+    header{display:flex;align-items:center;gap:16px;padding:20px;border-bottom:1px solid #e5e7eb;background:#f9fafb;color:var(--text)}
+    .logo{width:56px;height:56px;background:linear-gradient(135deg,var(--accent),var(--gold));border-radius:12px;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px}
+    header h1{margin:0;font-size:18px;color:var(--text)}
+
+    main{padding:28px}
+    .progress-wrap{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .progress{flex:1;height:12px;background:#e6eef5;border-radius:999px;overflow:hidden}
+    .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#3b82f6);width:0%}
+    .meta{font-size:13px;color:var(--muted);min-width:110px;text-align:left}
+
+    .question-box{display:flex;gap:20px;align-items:flex-start;color:var(--text);background:#ffffff;border-radius:14px;padding:20px;box-shadow:0 6px 20px rgba(0,0,0,0.05)}
+    .qnum{width:86px;height:86px;border-radius:12px;background:#f3f4f6;color:var(--text);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,0.1)}
+    .qcontent{flex:1}
+    .qtitle{font-size:20px;margin:0 0 8px 0;color:var(--text)}
+    .instructions{color:var(--muted);font-size:13px;margin-bottom:16px}
+
+    .choices{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+    .choice{
+      background:#f9fafb;
+      border:1px solid #e5e7eb;
+      padding:14px;
+      border-radius:10px;
+      text-align:center;
+      cursor:pointer;
+      user-select:none;
+      color:var(--text);
+      font-weight:600;
+      transition:0.3s;
+    }
+    .choice:hover{background:#e9fce9}
+    .choice input{display:none}
+    .choice.selected {
+      background: linear-gradient(90deg, #22c55e, #16a34a);
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.3);
+      transform: scale(1.05);
+      transition: 0.3s ease;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+      position: sticky;
+      bottom: 0;
+      background: #fff;
+      padding-top: 12px;
+      padding-bottom: 12px;
+      border-top: 1px solid #eee;
+    }
+
+    .btn-ghost, .btn-primary {
+      font-weight:700;
+      padding:12px 18px;
+      border-radius:10px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    .btn-ghost {
+      background:#f3f4f6;
+      border:1px solid #d1d5db;
+      color:#111;
+    }
+    .btn-ghost:hover {background:#e5e7eb;}
+    .btn-primary {
+      background:linear-gradient(90deg,#22c55e,#16a34a);
+      color:white;
+      box-shadow:0 10px 25px rgba(34,197,94,0.2);
+      border:none;
+    }
+    .btn-primary:hover {background:linear-gradient(90deg,#16a34a,#15803d);}
+
+    /* صفحة النتيجة */
+    .result-page{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:40px;
+      background:linear-gradient(180deg,#06b6d422,#3b82f633,#f59e0b33);
+      border-radius:20px;
+      box-shadow:0 6px 25px rgba(0,0,0,0.1);
+    }
+    .circle{
+      width:180px;height:180px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      font-size:32px;font-weight:800;color:#fff;margin-bottom:20px;
+      background:conic-gradient(var(--green) 0deg,var(--green) 0deg,#e5e7eb 0deg);
+      transition:background 1s ease-in-out;
+    }
+    .result-text{font-size:20px;color:#111;font-weight:600;margin-bottom:20px;}
+
+    /* البطاقات بجانب بعض */
+    .traits-grid{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:16px;
+      margin-top:20px;
+      width:100%;
+    }
+    .trait-card{
+      flex:1 1 200px;
+      max-width:250px;
+      background:#fff;
+      border-radius:14px;
+      padding:16px;
+      text-align:center;
+      box-shadow:0 6px 15px rgba(0,0,0,0.08);
+      transition:0.3s;
+    }
+    .trait-card:hover{transform:translateY(-5px);}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <header>
+        <div class="logo">مقياس</div>
+        <div><h1>مقياس اضطراب الشخصية الحدية</h1></div>
+      </header>
+
+      <main>
+        <div class="progress-wrap">
+          <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+          <div class="meta"><span id="metaTxt">سؤال 1 من 67</span></div>
+        </div>
+
+        <section class="question-box" aria-live="polite">
+          <div class="qnum" id="qNum">1</div>
+          <div class="qcontent">
+            <h2 class="qtitle" id="qTitle"></h2>
+            <div class="instructions">اختر درجة الاقتراح التي تنطبق عليك الآن تقريبًا</div>
+            <div class="choices" id="choices"></div>
+            <div class="actions">
+              <button class="btn btn-ghost" id="prevBtn">السابق</button>
+              <button class="btn btn-primary" id="nextBtn">التالي</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="resultSection" class="result-page" style="display:none;">
+          <div class="circle" id="resultCircle">0%</div>
+          <div class="result-text" id="resultText">نسبتك الكلية في الاختبار هي: 0%</div>
+          <div class="traits-grid" id="traitsGrid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script>
+    const total = questions.length;
+    let index = 0;
+    const answers = [];
+
+    const qNum = document.getElementById('qNum');
+    const qTitle = document.getElementById('qTitle');
+    const choicesEl = document.getElementById('choices');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const metaTxt = document.getElementById('metaTxt');
+    const progressBar = document.getElementById('progressBar');
+    const resultSection = document.getElementById('resultSection');
+    const resultCircle = document.getElementById('resultCircle');
+    const resultText = document.getElementById('resultText');
+    const traitsGrid = document.getElementById('traitsGrid');
+
+    function renderChoices(selected){
+      choicesEl.innerHTML = '';
+      const labels = ['لا يوجد','خفيف','متوسط','شديد','متطرف'];
+      for(let i=1;i<=5;i++){
+        const div = document.createElement('label');
+        div.className = 'choice' + (selected===i? ' selected':'');
+        div.innerHTML = `<input type='radio' name='choice' value='${i}' ${selected===i? 'checked':''}><small>${labels[i-1]}</small>`;
+        div.addEventListener('click', ()=>selectChoice(i));
+        choicesEl.appendChild(div);
+      }
+    }
+
+    function selectChoice(val){
+      answers[index] = val;
+      renderChoices(val);
+    }
+
+    function showQuestion(i){
+      index = i;
+      qNum.textContent = (index+1);
+      qTitle.textContent = questions[index];
+      metaTxt.textContent = `سؤال ${index+1} من ${total}`;
+      const percent = Math.round(((index+1)/total)*100);
+      progressBar.style.width = percent + '%';
+      renderChoices(answers[index]||null);
+      prevBtn.disabled = index===0;
+      nextBtn.textContent = index===total-1? 'عرض النتيجة' : 'التالي';
+    }
+
+    function showResult(){
+      document.querySelector('.question-box').style.display='none';
+      resultSection.style.display='flex';
+      const filled = answers.filter(a=>a).length;
+      const sum = answers.reduce((a,b)=>a+(b||0),0);
+      const avg = sum / filled || 0;
+      const percent = Math.round((avg/5)*100);
+
+      let color = 'var(--green)';
+      if(percent>60 && percent<=80) color='var(--yellow)';
+      if(percent>80) color='var(--red)';
+
+      resultCircle.textContent = percent + '%';
+      resultCircle.style.background = `conic-gradient(${color} ${percent*3.6}deg, #e5e7eb ${percent*3.6}deg)`;
+      resultText.textContent = `نسبتك الكلية في الاختبار هي: ${percent}%`;
+
+      calculateTraitScores();
+    }
+
+    function calculateTraitScores() {
+      const traits = {
+        "القلقية (Anxiousness)": [79, 93, 95, "96R", 109, 110, 130, 141, 174],
+        "الاكتئابية (Depressivity)": [27, 61, 66, 81, 86, 104, 119, 148, 151, 163, 168, 169, 178, 212],
+        "التقلب الانفعالي (Emotional Lability)": [18, 62, 102, 122, 138, 165, 181],
+        "العدائية (Hostility)": [28, 32, 38, 85, 92, 116, 158, 170, 188, 216],
+        "الاندفاعية (Impulsivity)": [4, 16, 17, 22, "58R", 204],
+        "المجازفة (Risk Taking)": [3, "7R", "35R", 39, 48, 67, 69, "87R", "98R", 112, 159, "164R", 195, "215R"],
+        "الانفصال غير الآمن (Separation Insecurity)": [12, 50, 57, 64, 127, 149, 175]
+      };
+
+      traitsGrid.innerHTML = "";
+
+      Object.entries(traits).forEach(([name, items]) => {
+        let total = 0;
+        let count = 0;
+
+        items.forEach(q => {
+          const reversed = q.toString().endsWith("R");
+          const index = parseInt(q) - 1;
+          const val = answers[index];
+          if (val) {
+            count++;
+            total += reversed ? 6 - val : val;
+          }
+        });
+
+        const avg = count ? total / count : 0;
+        const percent = Math.round((avg / 5) * 100);
+
+        let color = "#22c55e";
+        let desc = "منخفض";
+        if (percent > 40 && percent <= 70) { color = "#eab308"; desc = "متوسط"; }
+        else if (percent > 70) { color = "#ef4444"; desc = "مرتفع"; }
+
+        const card = document.createElement("div");
+        card.className = "trait-card";
+        card.style.border = `1px solid ${color}`;
+        card.innerHTML = `
+          <h3 style="margin:0;color:${color};font-size:18px;">${name}</h3>
+          <div style="font-size:26px;font-weight:800;color:${color};margin:8px 0;">${percent}%</div>
+          <div style="color:#111;font-weight:600;">${desc}</div>
+        `;
+        traitsGrid.appendChild(card);
+      });
+    }
+
+    prevBtn.addEventListener('click', ()=>{ if(index>0) showQuestion(index-1); });
+    nextBtn.addEventListener('click', ()=>{
+      if(index<total-1) showQuestion(index+1);
+      else showResult();
+    });
+
+    showQuestion(0);
+  </script>
+</body>
+</html>
